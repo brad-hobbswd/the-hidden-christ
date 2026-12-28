@@ -220,4 +220,38 @@ observer.disconnect();
 
 }
 
+
+/* Shared reading footer navigation */
+const footer=document.querySelector("footer");
+if(footer&&!footer.querySelector(".hidden-christ-footer-nav")){
+  const prefix=location.pathname.includes("/chapters/")?"../":"";
+  const nav=document.createElement("nav");
+  nav.className="hidden-christ-footer-nav";
+  nav.setAttribute("aria-label","Book navigation");
+  const items=[
+    ["Home","index.html"],["The Book","book.html"],["Prologue","chapters/prologue.html"],
+    ["Conceived","chapters/conceived.html"],["The Cry","chapters/cry.html"],
+    ["Opened Heart","chapters/opened-heart.html"],["Revealed","chapters/revealed.html"],
+    ["The Weight","chapters/weight.html"],["Contact","contact.html"]
+  ];
+  const current=location.pathname.split("/").pop()||"index.html";
+  items.forEach(([label,path])=>{
+    const a=document.createElement("a");
+    a.href=prefix+path;
+    a.textContent=label;
+    if(current===path.split("/").pop())a.setAttribute("aria-current","page");
+    nav.appendChild(a);
+  });
+  footer.appendChild(nav);
+  const style=document.createElement("style");
+  style.textContent=`
+    .hidden-christ-footer-nav{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px 24px;width:min(100%,1000px);margin:24px auto 0;padding-top:22px;border-top:1px solid rgba(255,255,255,.22)}
+    .hidden-christ-footer-nav a{color:inherit;text-decoration:none;font:500 .95rem/1.5 Georgia,serif;opacity:.9}
+    .hidden-christ-footer-nav a:hover,.hidden-christ-footer-nav a:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:4px}
+    .hidden-christ-footer-nav a[aria-current="page"]{font-weight:700;text-decoration:underline}
+    @media(max-width:600px){.hidden-christ-footer-nav{gap:10px 16px}.hidden-christ-footer-nav a{font-size:.9rem}}
+  `;
+  document.head.appendChild(style);
+}
+
 });
